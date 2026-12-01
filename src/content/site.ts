@@ -174,15 +174,16 @@ export const ordinary: Shot[] = [
   { src: om4, alt: "Ordinary Moment IV: in a dark room, a figure sweeps beneath a painting framed by a doorway", label: "Ordinary Moment IV" },
 ];
 
-export const heroShots: (Shot & { meta: string })[] = [
-  { src: pink, alt: "Yes! The Flowered Pink", meta: "Acrylic on canvas · 2025" },
-  { src: rush, alt: "Rush Hour", meta: "Painting on canvas · 2026" },
-  { src: om2, alt: "Ordinary Moment II", meta: "Acrylic on canvas · 28 × 35 cm" },
-  { src: mint, alt: "Lady in Mint Two Piece", meta: "Painting on canvas" },
-  { src: dntt, alt: "Do Not Try This at Home", meta: "Painting on canvas · 2026" },
-  { src: peace, alt: "Some Peace and Happiness", meta: "Acrylic on canvas" },
-  { src: chore, alt: "Chore of Choice", meta: "Acrylic on canvas" },
-  { src: om3, alt: "Ordinary Moment III", meta: "Acrylic on canvas · 28 × 35 cm" },
+/** Hero stack. `tone` is the colour of the glow behind each canvas. */
+export const heroShots: (Shot & { meta: string; tone: string })[] = [
+  { src: pink, alt: "Yes! The Flowered Pink", meta: "Acrylic on canvas · 2025", tone: "#f0788c" },
+  { src: rush, alt: "Rush Hour", meta: "Painting on canvas · 2026", tone: "#2f9d96" },
+  { src: om2, alt: "Ordinary Moment II", meta: "Acrylic on canvas · 28 × 35 cm", tone: "#5b52f0" },
+  { src: mint, alt: "Lady in Mint Two Piece", meta: "Painting on canvas", tone: "#f2a535" },
+  { src: dntt, alt: "Do Not Try This at Home", meta: "Painting on canvas · 2026", tone: "#e8875a" },
+  { src: peace, alt: "Some Peace and Happiness", meta: "Acrylic on canvas", tone: "#27b3d6" },
+  { src: chore, alt: "Chore of Choice", meta: "Acrylic on canvas", tone: "#c9e53a" },
+  { src: om3, alt: "Ordinary Moment III", meta: "Acrylic on canvas · 28 × 35 cm", tone: "#c5304f" },
 ];
 
 /** Small set of canvases flicked through by the preloader. */

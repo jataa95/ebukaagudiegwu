@@ -573,185 +573,128 @@ html.menu-open {
   letter-spacing: 0.04em;
 }
 
-/* ---------- Hero: a salon hang on a dark tiled wall ---------- */
+/* ---------- Hero: a pile of canvases with the name split around it ---------- */
 
-@property --lx {
-  syntax: "<percentage>";
+@property --tone {
+  syntax: "<color>";
   inherits: true;
-  initial-value: 50%;
-}
-
-@property --ly {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 42%;
+  initial-value: #f0788c;
 }
 
 .hero {
-  --px: 0;
-  --py: 0;
   position: relative;
-  min-height: max(100svh, 760px);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 0 0 clamp(36px, 5vh, 56px);
-  overflow: hidden;
+  overflow: clip;
   isolation: isolate;
-  background:
-    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 72px 72px,
-    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 72px 72px,
-    var(--ink);
-  /* With no mouse, the spotlight wanders slowly across the wall. */
-  animation: wander 18s ease-in-out infinite alternate;
+  background: var(--ink);
+  transition: --tone 1.4s var(--ease);
 }
 
-.hero.has-pointer {
-  animation: none;
-}
-
-@keyframes wander {
-  0% {
-    --lx: 22%;
-    --ly: 30%;
-  }
-  35% {
-    --lx: 62%;
-    --ly: 26%;
-  }
-  70% {
-    --lx: 82%;
-    --ly: 48%;
-  }
-  100% {
-    --lx: 38%;
-    --ly: 52%;
-  }
-}
-
-.hero__wall {
+/* Soft colour from the painting in front, as if its light spills onto the wall. */
+.hero__glow {
   position: absolute;
-  inset: 0;
   z-index: 0;
-}
-
-.piece {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: var(--w);
-  z-index: calc(10 + var(--i));
-  transform: translate3d(calc(var(--px) * var(--z) * -30px), calc(var(--py) * var(--z) * -22px), 0);
-  transition: transform 1.4s var(--ease);
-}
-
-.piece__hang {
-  transform-origin: 50% -30px;
-  transition:
-    opacity 0.9s var(--ease) calc(0.25s + var(--i) * 0.09s),
-    transform 1.3s cubic-bezier(0.34, 1.4, 0.5, 1) calc(0.25s + var(--i) * 0.09s);
-}
-
-/* Hung one by one once the preloader lifts: each canvas drops in and swings to rest. */
-html.is-loading .piece__hang {
-  opacity: 0;
-  transform: translateY(-60px) rotate(calc(var(--r) * -2.5));
-  transition: none;
-}
-
-.piece__frame {
-  display: block;
-  width: 100%;
-  transform: rotate(var(--r));
-  box-shadow:
-    0 26px 40px -14px rgba(0, 0, 0, 0.7),
-    0 4px 8px rgba(0, 0, 0, 0.35);
-  transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease), filter 0.6s var(--ease);
-}
-
-.piece__frame img {
-  width: 100%;
-  height: auto;
-}
-
-.piece__frame--black {
-  border: 7px solid #0b0a11;
-  outline: 1px solid rgba(244, 239, 230, 0.08);
-}
-
-.piece__frame--mat {
-  padding: clamp(6px, 0.7vw, 11px);
-  background: var(--paper);
-}
-
-.piece__frame--bare {
-  /* stretched canvas: a little depth on the side */
-  box-shadow:
-    5px 0 0 rgba(0, 0, 0, 0.45),
-    0 26px 40px -14px rgba(0, 0, 0, 0.7);
-}
-
-.piece:hover,
-.piece.is-active {
-  z-index: 30;
-}
-
-.piece__frame:hover,
-.piece__frame:focus-visible {
-  transform: rotate(0deg) scale(1.07);
-  box-shadow:
-    10px 10px 0 var(--lime),
-    0 30px 60px -10px rgba(0, 0, 0, 0.8);
-}
-
-/* Gallery spotlight: lights the wall around the cursor, lets the rest fall into shadow. */
-.hero__light {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
+  width: min(78vmax, 980px);
+  aspect-ratio: 1;
+  left: 61%;
+  top: 46%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--tone), transparent);
+  opacity: 0.42;
+  filter: blur(40px);
   pointer-events: none;
-  background:
-    radial-gradient(circle at var(--lx) var(--ly), rgba(255, 238, 205, 0.13), transparent 26%),
-    radial-gradient(circle at var(--lx) var(--ly), transparent 0 14%, rgba(9, 8, 14, 0.6) 58%, rgba(9, 8, 14, 0.82) 100%);
+  animation: breathe 9s ease-in-out infinite alternate;
 }
 
-.hero__title {
+.hero::before {
+  /* a second, cooler light low on the left */
+  content: "";
   position: absolute;
-  z-index: 2;
-  left: 0;
-  right: 0;
-  top: 30%;
+  z-index: 0;
+  width: 60vmax;
+  aspect-ratio: 1;
+  left: -18vmax;
+  bottom: -30vmax;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(184, 166, 244, 0.22), transparent);
+  pointer-events: none;
+}
+
+@keyframes breathe {
+  to {
+    scale: 1.12;
+    opacity: 0.52;
+  }
+}
+
+.hero__layout {
+  --F: clamp(84px, 14.6vw, 252px); /* name size */
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(250px, 25vw, 380px) minmax(0, 0.62fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  column-gap: clamp(28px, 4vw, 64px);
+  min-height: max(100svh, 720px);
+  padding-top: 112px;
+  padding-bottom: clamp(28px, 4vh, 48px);
+}
+
+.hero__kicker {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  z-index: 3;
+}
+
+/* Name */
+.hero__title {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
   margin: 0;
-  padding: 0 var(--gutter);
+  pointer-events: none;
   font-family: var(--display);
   font-weight: 800;
   font-stretch: 75%;
-  font-size: clamp(76px, 16.5vw, 290px);
+  font-size: var(--F);
   line-height: 0.8;
   letter-spacing: -0.012em;
   text-transform: uppercase;
-  color: var(--paper);
-  mix-blend-mode: difference;
-  pointer-events: none;
 }
 
 .hero__line {
+  position: relative;
+  z-index: 2;
   display: block;
   overflow: hidden;
   padding-bottom: 0.02em;
+  color: var(--paper);
+  mix-blend-mode: difference;
 }
 
-.hero__line--r {
+.hero__line--1 {
+  grid-column: 1 / 3;
+  grid-row: 2;
+  align-self: start;
+  margin-top: 0.12em;
+}
+
+.hero__line--2 {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  align-self: end;
   text-align: right;
 }
 
 .hero__line > span {
   display: inline-block;
-  transition: transform 1.2s var(--snap) 0.15s;
+  transition: transform 1.2s var(--snap) 0.1s;
 }
 
-.hero__line--r > span {
-  transition-delay: 0.28s;
+.hero__line--2 > span {
+  transition-delay: 0.24s;
 }
 
 html.is-loading .hero__line > span {
@@ -759,58 +702,114 @@ html.is-loading .hero__line > span {
   transition: none;
 }
 
-.hero__bottom {
+/* Pile of canvases */
+.hero__stack {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: end;
   position: relative;
-  z-index: 3;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 32px;
+  z-index: 1;
+  margin-bottom: calc(var(--F) * 0.42);
 }
 
-.hero__copy {
-  max-width: 560px;
+.pile {
+  --spread: 1;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  cursor: pointer;
+  transition: opacity 0.9s var(--ease) 0.45s, transform 1.2s var(--ease) 0.45s;
 }
 
-.hero__statement {
-  font-family: var(--display);
-  font-weight: 500;
-  font-stretch: 90%;
-  font-size: clamp(22px, 2.2vw, 31px);
-  line-height: 1.18;
-  letter-spacing: -0.015em;
-  max-width: 24ch;
-  margin: 16px 0 0;
-}
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px 22px;
-  margin-top: 28px;
-}
-
-.hero__copy,
-.hero__label {
-  transition: opacity 0.9s var(--ease) 0.9s, transform 0.9s var(--ease) 0.9s;
-}
-
-html.is-loading .hero__copy,
-html.is-loading .hero__label {
+html.is-loading .pile {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(50px) rotate(-3deg) scale(0.96);
   transition: none;
 }
 
-/* Museum wall label for whichever canvas you're looking at */
+.pile:hover,
+.pile:focus-visible {
+  --spread: 2.1;
+}
+
+.pile__card {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ink-3);
+  outline: 1px solid rgba(244, 239, 230, 0.08);
+  box-shadow: 0 34px 60px -22px rgba(0, 0, 0, 0.85);
+  transform: translate(calc(var(--k) * 15px * var(--spread)), calc(var(--k) * -9px * var(--spread))) rotate(calc(var(--rot) * var(--spread)))
+    scale(calc(1 - var(--k) * 0.045));
+  transition: transform 0.9s var(--ease), opacity 0.6s var(--ease);
+}
+
+.pile__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pile__card[data-k="0"] {
+  transform: none;
+}
+
+.pile:hover .pile__card[data-k="0"] {
+  transform: translateY(-8px) rotate(-1.5deg);
+}
+
+.pile__card[data-k="hidden"] {
+  opacity: 0;
+  transform: translate(48px, -28px) rotate(9deg) scale(0.84);
+}
+
+/* The canvas leaving the front is flicked off to one side, then slides in at the back. */
+.pile__card[data-k="out"] {
+  opacity: 0;
+  transform: translate(48px, -28px) rotate(9deg) scale(0.84);
+  animation: fling 1.05s var(--ease);
+}
+
+@keyframes fling {
+  0% {
+    transform: none;
+    opacity: 1;
+    z-index: 40;
+  }
+  42% {
+    transform: translate(-78%, 8%) rotate(-17deg);
+    opacity: 1;
+    z-index: 40;
+  }
+  100% {
+    transform: translate(48px, -28px) rotate(9deg) scale(0.84);
+    opacity: 0;
+    z-index: 0;
+  }
+}
+
+html.is-loading .pile__card[data-k="out"] {
+  animation: none;
+}
+
+/* Wall label */
 .hero__label {
+  grid-column: 3;
+  grid-row: 3;
+  align-self: end;
+  justify-self: end;
+  position: relative;
+  z-index: 3;
   display: grid;
   gap: 3px;
-  min-width: 230px;
+  width: max-content;
+  max-width: 100%;
+  margin-bottom: calc(var(--F) * 0.42);
   padding: 13px 16px 14px;
   background: var(--paper);
   color: var(--ink);
-  box-shadow: 6px 6px 0 var(--lime);
+  box-shadow: 6px 6px 0 var(--tone);
 }
 
 .hero__label-k {
@@ -838,34 +837,110 @@ html.is-loading .hero__label {
   color: rgba(19, 17, 28, 0.65);
 }
 
-@media (max-width: 700px) {
-  .hero {
-    min-height: max(100svh, 700px);
-    padding-bottom: 32px;
+/* Copy */
+.hero__copy {
+  grid-column: 1;
+  grid-row: 3;
+  align-self: end;
+  position: relative;
+  z-index: 3;
+  max-width: 520px;
+  margin-bottom: calc(var(--F) * 0.42);
+}
+
+.hero__statement {
+  font-family: var(--display);
+  font-weight: 500;
+  font-stretch: 90%;
+  font-size: clamp(21px, 2vw, 29px);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  max-width: 23ch;
+  margin: 0;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 22px;
+  margin-top: 26px;
+}
+
+.hero__kicker,
+.hero__copy,
+.hero__label {
+  transition: opacity 0.9s var(--ease) 0.8s, transform 0.9s var(--ease) 0.8s;
+}
+
+html.is-loading .hero__kicker,
+html.is-loading .hero__copy,
+html.is-loading .hero__label {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: none;
+}
+
+/* Tablet and phone: one column, name wrapped around the pile */
+@media (max-width: 900px) {
+  .hero__glow {
+    left: 50%;
+    top: 44%;
+    width: 120vw;
   }
 
-  .piece {
-    left: var(--xm);
-    top: var(--ym);
-    width: var(--wm);
-  }
-
-  .piece--desk {
-    display: none;
+  .hero__layout {
+    --F: min(19.4vw, 150px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto auto auto;
+    min-height: 0;
+    padding-top: 100px;
+    padding-bottom: 56px;
   }
 
   .hero__title {
-    top: 33%;
-    font-size: clamp(64px, 19vw, 120px);
+    grid-column: 1;
+    grid-row: 2 / 5;
   }
 
-  .hero__bottom {
-    flex-direction: column;
-    align-items: stretch;
+  /* subgrid rows are numbered from the title's own first row */
+  .hero__line--1 {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 0.22em;
+  }
+
+  .hero__line--2 {
+    grid-column: 1;
+    grid-row: 3;
+    margin-top: calc(var(--F) * -0.5);
+  }
+
+  .hero__stack {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: center;
+    width: min(64vw, 360px);
+    margin: calc(var(--F) * -0.22) 0 0;
   }
 
   .hero__label {
-    display: none;
+    grid-column: 1;
+    grid-row: 5;
+    justify-self: start;
+    margin: 30px 0 0;
+  }
+
+  .hero__copy {
+    grid-column: 1;
+    grid-row: 6;
+    margin: 30px 0 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero__actions {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
