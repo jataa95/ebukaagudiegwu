@@ -1,11 +1,10 @@
 import Image from "next/image";
-import { site, works, heroShots, details, studio, ordinary } from "@/content/site";
+import { site, works, details, studio, ordinary } from "@/content/site";
 import { Nav, Logo } from "@/components/Nav";
-import { HeroStage } from "@/components/HeroStage";
+import { Hero } from "@/components/Hero";
 import { Works } from "@/components/Works";
 import { ProcessVideo } from "@/components/ProcessVideo";
 import { Reveal } from "@/components/Reveal";
-import { Button } from "@/components/Button";
 import { Marquee } from "@/components/Marquee";
 import { Faq } from "@/components/Faq";
 import { Enquiry } from "@/components/Enquiry";
@@ -18,44 +17,7 @@ export default function Home() {
     <>
       <Nav />
       <main id="top">
-        {/* Hero */}
-        <section className="hero">
-          <div className="wrap hero__grid">
-            <div className="hero__copy">
-              <Reveal>
-                <span className="kicker">
-                  <i className="dot" /> {site.role} — {site.location}
-                </span>
-              </Reveal>
-              <Reveal as="h1" className="hero__name" delay={80}>
-                <span>Ebuka</span>
-                <span>
-                  Agu<em>diegwu</em>
-                </span>
-              </Reveal>
-              <Reveal className="hero__sub" delay={180}>
-                <p className="hero__statement">
-                  Paintings of moments and spaces <span className="hl">between what was</span> and what’s next.
-                </p>
-                <p className="lede">Wardrobes, laundry rooms, gates and hallways, lit in colour. Self-taught, working in acrylic on canvas.</p>
-                <div className="hero__actions">
-                  <Button href="#works">View the works</Button>
-                  <Button href="#commission" variant="ghost">
-                    Acquire a painting
-                  </Button>
-                </div>
-              </Reveal>
-            </div>
-            <Reveal className="hero__visual" delay={140}>
-              <HeroStage shots={heroShots} />
-            </Reveal>
-          </div>
-          <div className="wrap hero__foot" aria-hidden>
-            <span>Scroll</span>
-            <span>Acrylic on canvas</span>
-            <span>{site.handle}</span>
-          </div>
-        </section>
+        <Hero />
 
         <Marquee />
 

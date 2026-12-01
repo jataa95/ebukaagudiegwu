@@ -16,5 +16,7 @@ npm run dev
 - All copy, works and image choices live in `src/content/site.ts`.
 - Artwork photos are in `src/assets/works/` (imported statically so Next.js optimises them and generates blur placeholders). `detail-*` files are crops of the full paintings.
 - The studio reel is `public/process-ordinary-moment.mp4` with `public/process-ordinary-moment.jpg` as its poster.
+- The hero (`src/components/Hero.tsx`) is a salon hang: canvas positions, sizes, tilt, depth and frame style are in the `layout` array at the top of the file (desktop and phone positions).
+- A film texture (moving grain, faint scratches, vignette) sits over the whole site via `body::before` / `body::after` in `globals.css`.
 - The preloader is `src/components/Preloader.tsx` (styles under "Preloader" in `globals.css`): it flicks through canvases, fills the surname with paint as the page loads, then lifts away in stripes.
 - TODO before launch: replace the placeholder enquiry email in `src/content/site.ts`, and confirm years / sizes marked "—" or "Details on request".
