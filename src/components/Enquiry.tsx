@@ -51,7 +51,7 @@ export function Enquiry() {
         <textarea name="message" required rows={4} placeholder="Which work caught your eye, or what moment would you like painted, and where will it hang?" />
       </label>
       <div className="enquiry__foot">
-        <Button type="submit" variant="light">
+        <Button type="submit" variant="primary">
           Send Enquiry
         </Button>
         <span className="enquiry__note" aria-live="polite">

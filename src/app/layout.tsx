@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans, DM_Mono } from "next/font/google";
 import { site } from "@/content/site";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Preloader } from "@/components/Preloader";
@@ -7,13 +7,9 @@ import "lenis/dist/lenis.css";
 import "./globals.css";
 import OjdznCredit from "../components/OjdznCredit";
 
-const sans = Inter({ variable: "--font-sans", subsets: ["latin", "latin-ext", "vietnamese"], display: "swap" });
-const serif = Playfair_Display({
-  variable: "--font-serif",
-  subsets: ["latin", "latin-ext", "vietnamese"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
+const display = Bricolage_Grotesque({ variable: "--font-display", subsets: ["latin", "latin-ext"], axes: ["wdth", "opsz"], display: "swap" });
+const sans = Instrument_Sans({ variable: "--font-sans", subsets: ["latin", "latin-ext"], axes: ["wdth"], display: "swap" });
+const mono = DM_Mono({ variable: "--font-mono", subsets: ["latin", "latin-ext"], weight: ["400", "500"], display: "swap" });
 
 const title = `${site.name} | Contemporary Painter, Lagos`;
 const description =
@@ -30,7 +26,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export const viewport: Viewport = { themeColor: "#e9ede6" };
+export const viewport: Viewport = { themeColor: "#13111c" };
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -46,7 +42,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>
         <Preloader />
         <SmoothScroll />

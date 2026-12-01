@@ -7,72 +7,58 @@ import { Reveal } from "./Reveal";
 import { Chevron, Close } from "./Icons";
 import { Button } from "./Button";
 
+const accents = ["var(--lime)", "var(--lilac)", "var(--tomato)", "var(--teal)", "var(--lime)", "var(--lilac)"];
+
 export function Works() {
   const [active, setActive] = useState<Work | null>(null);
 
   return (
-    <section className="section works-section" id="works">
+    <section className="section works" id="works">
       <div className="wrap">
-        <div className="works-head">
+        <div className="sec-head">
           <Reveal>
-            <span className="eyebrow">Selected Works</span>
+            <span className="kicker">(01) Selected works</span>
             <h2 className="display h2">
-              Rooms That Hold <em>Our</em> Stories
+              Rooms that hold <span className="hl">our stories</span>
             </h2>
           </Reveal>
-          <Reveal className="works-head__side" delay={120}>
-            <span className="works-head__count" aria-hidden>
-              ({String(works.length).padStart(2, "0")})
-            </span>
+          <Reveal className="sec-head__side" delay={120}>
             <p className="lede">Wardrobes, laundry rooms, pools and gates: everyday thresholds where people decide who to be before they step outside.</p>
+            <span className="sec-head__count" aria-hidden>
+              {String(works.length).padStart(2, "0")} paintings
+            </span>
           </Reveal>
         </div>
 
-        <div className="opus-list">
+        <div className="grid">
           {works.map((w, i) => (
-            <article className={`opus ${i % 2 ? "opus--flip" : ""}`} key={w.slug}>
-              <Reveal className="opus__visual">
-                <button className="opus__arch" onClick={() => setActive(w)} aria-label={`View ${w.shots.length} photos of ${w.title}`}>
-                  <Image src={w.cover.src} alt={w.cover.alt} placeholder="blur" sizes="(max-width: 960px) 90vw, 560px" />
-                </button>
-                <div className="opus__detail" aria-hidden>
-                  <Image src={w.detail.src} alt="" placeholder="blur" sizes="220px" />
-                </div>
-                <span className="opus__num" aria-hidden>
-                  {String(i + 1).padStart(2, "0")}
+            <Reveal as="article" className={`card card--${i}`} key={w.slug} delay={(i % 2) * 120} style={{ "--c": accents[i] } as React.CSSProperties}>
+              <button className="card__frame" onClick={() => setActive(w)} aria-label={`View ${w.shots.length} images of ${w.title}`}>
+                <Image src={w.cover.src} alt={w.cover.alt} placeholder="blur" sizes="(max-width: 900px) 92vw, 620px" />
+                <span className="card__view" aria-hidden>
+                  View {w.shots.length} <Chevron size={14} />
                 </span>
-              </Reveal>
-              <Reveal className="opus__text" delay={140}>
-                <div className="meta">
-                  <span className="meta__dot">{w.status}</span>
-                  <span>{w.medium}</span>
+              </button>
+              <div className="card__label">
+                <span className="card__num">N°{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3 className="card__title">{w.title}</h3>
+                  <p className="card__meta">
+                    {w.medium}
+                    {w.year !== "—" && <> · {w.year}</>} · <em>{w.status}</em>
+                  </p>
+                  <p className="card__blurb">{w.blurb}</p>
+                  <div className="card__actions">
+                    <Button variant="ghost" className="btn--sm" onClick={() => setActive(w)}>
+                      See all views
+                    </Button>
+                    <a className="text-link" href="#commission">
+                      Enquire
+                    </a>
+                  </div>
                 </div>
-                <h3 className="opus__title">{w.title}</h3>
-                <p className="opus__blurb">{w.blurb}</p>
-                <dl className="ledger">
-                  <div>
-                    <dt>Medium</dt>
-                    <dd>{w.medium}</dd>
-                  </div>
-                  <div>
-                    <dt>Dimensions</dt>
-                    <dd>{w.size}</dd>
-                  </div>
-                  <div>
-                    <dt>Year</dt>
-                    <dd>{w.year}</dd>
-                  </div>
-                </dl>
-                <div className="opus__actions">
-                  <Button variant="line" onClick={() => setActive(w)}>
-                    See all {w.shots.length} views
-                  </Button>
-                  <a className="text-link" href="#commission">
-                    Enquire
-                  </a>
-                </div>
-              </Reveal>
-            </article>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -110,7 +96,7 @@ function Lightbox({ work, onClose }: { work: Work; onClose: () => void }) {
       <div className="lightbox__top">
         <div>
           <div className="lightbox__title">{work.title}</div>
-          <div className="meta" style={{ color: "rgba(245,246,241,.6)" }}>
+          <div className="meta" >
             <span>{work.medium}</span>
             <span>{work.size}</span>
             {work.year !== "—" && <span>{work.year}</span>}

@@ -174,16 +174,27 @@ export const ordinary: Shot[] = [
   { src: om4, alt: "Ordinary Moment IV: in a dark room, a figure sweeps beneath a painting framed by a doorway", label: "Ordinary Moment IV" },
 ];
 
-export const heroShots: Shot[] = [
+export const heroShots: (Shot & { meta: string })[] = [
+  { src: pink, alt: "Yes! The Flowered Pink", meta: "Acrylic on canvas · 2025" },
+  { src: rush, alt: "Rush Hour", meta: "Painting on canvas · 2026" },
+  { src: om2, alt: "Ordinary Moment II", meta: "Acrylic on canvas · 28 × 35 cm" },
+  { src: mint, alt: "Lady in Mint Two Piece", meta: "Painting on canvas" },
+  { src: dntt, alt: "Do Not Try This at Home", meta: "Painting on canvas · 2026" },
+  { src: peace, alt: "Some Peace and Happiness", meta: "Acrylic on canvas" },
+  { src: chore, alt: "Chore of Choice", meta: "Acrylic on canvas" },
+  { src: om3, alt: "Ordinary Moment III", meta: "Acrylic on canvas · 28 × 35 cm" },
+];
+
+/** Small set of canvases flicked through by the preloader. */
+export const preloadShots: Shot[] = [
   { src: pink, alt: "Yes! The Flowered Pink" },
   { src: om2, alt: "Ordinary Moment II" },
   { src: rush, alt: "Rush Hour" },
+  { src: peace, alt: "Some Peace and Happiness" },
   { src: mint, alt: "Lady in Mint Two Piece" },
+  { src: chore, alt: "Chore of Choice" },
   { src: dntt, alt: "Do Not Try This at Home" },
   { src: om3, alt: "Ordinary Moment III" },
-  { src: peace, alt: "Some Peace and Happiness" },
-  { src: chore, alt: "Chore of Choice" },
-  { src: om4, alt: "Ordinary Moment IV" },
 ];
 
 export const details: Shot[] = [
